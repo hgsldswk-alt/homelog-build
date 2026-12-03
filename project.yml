@@ -1,0 +1,98 @@
+name: HomeLog
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  knownRegions: [en, zh-Hans, zh-Hant, ja]
+settings:
+  base:
+    APP_ID: com.hgsldswk.homelog
+    APP_STORE_ID: "__APP_STORE_ID__"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  HomeLog:
+    type: application
+    platform: iOS
+    sources:
+      - path: HomeLog
+        excludes: [HomeLog.entitlements]
+      - Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: HomeLog/HomeLog.entitlements
+        HOMELOG_APNS_ENVIRONMENT: development
+        HOMELOG_CLOUDKIT_ENVIRONMENT: Development
+      configs:
+        Release:
+          HOMELOG_APNS_ENVIRONMENT: production
+          HOMELOG_CLOUDKIT_ENVIRONMENT: Production
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: HomeLog AppStore
+    info:
+      path: HomeLog/Info.plist
+      properties:
+        CKSharingSupported: true
+        NSLocalNetworkUsageDescription: Link your own nearby devices to sync the selected home directly.
+        NSBonjourServices: ["_homelog-sync._tcp"]
+        UIBackgroundModes: [remote-notification, fetch]
+        CFBundleDisplayName: HomeLog
+        CFBundleDevelopmentRegion: en
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        APP_STORE_ID: $(APP_STORE_ID)
+        HomeLogProProductID: $(APP_ID).pro
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.hgsldswk.homelog.backup
+            UTTypeDescription: HomeLog Backup
+            UTTypeConformsTo: [public.json]
+            UTTypeTagSpecification:
+              public.filename-extension: [homelog]
+  HomeLogTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [HomeLogTests]
+    dependencies:
+      - target: HomeLog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+  HomeLogUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [HomeLogUITests]
+    dependencies:
+      - target: HomeLog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: HomeLog
+schemes:
+  HomeLog:
+    build:
+      targets:
+        HomeLog: all
+        HomeLogTests: [test]
+    test:
+      config: Debug
+      targets: [HomeLogTests]
+  HomeLogUI:
+    build:
+      targets:
+        HomeLog: all
+        HomeLogUITests: [test]
+    test:
+      config: Debug
+      targets: [HomeLogUITests]

@@ -1,0 +1,8 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "Link your own nearby devices to sync the selected home directly."}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "配对附近的自有设备，直接同步所选房屋。"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "配對附近的自有裝置，直接同步所選房屋。"}}, "ja": {"stringUnit": {"state": "translated", "value": "近くにある自分の端末とペアリングし、選んだ住まいを直接同期します。"}}}, "extractionState": "manual"},
+    "CFBundleDisplayName": {"localizations": {"en": {"stringUnit": {"state": "translated", "value": "HomeLog"}}, "zh-Hans": {"stringUnit": {"state": "translated", "value": "房屋维护记录本"}}, "zh-Hant": {"stringUnit": {"state": "translated", "value": "房屋維護記錄本"}}, "ja": {"stringUnit": {"state": "translated", "value": "住まいのメンテナンス手帳"}}}, "extractionState": "manual"}
+  },
+  "version": "1.0"
+}
